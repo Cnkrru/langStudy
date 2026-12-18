@@ -1,0 +1,21 @@
+{
+  "name": "web",
+  "version": "1.0.0",
+  "description": "",
+  "keywords": [
+    "lang",
+    "study"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "langStudy"
+  },
+  "license": "MIT",
+  "author": "Cnkrru",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node test/test.js"
+  }
+}
