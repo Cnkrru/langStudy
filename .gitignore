@@ -53,5 +53,10 @@ pnpm-debug.log*
 *.tmp
 *.bak
 *.swp
-
+*.local
 .format/
+
+# ==================== 缓存与覆盖率 ====================
+.cache/
+coverage/
+.history/

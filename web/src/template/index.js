@@ -1,4 +1,6 @@
 import path from "node:path"
+import { lightIcon } from "./icon/light.js"
+import { darkIcon } from "./icon/dark.js"
 
 /*
  * fn:首页模板
@@ -16,16 +18,28 @@ return `
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link rel="stylesheet" href="./css/index.css">
+    <link rel="stylesheet" href="./css/common.css"> 
+    <link rel="stylesheet" href="./css/theme/color.css"> 
 </head>
 <body>
-    <table>
-        <tr>
-            <td>日期</td>
-            <td>文件</td>
-            <td>HTML</td>
-        </tr>
-        ${list}
-    </table>
+    <header class="header">
+        首页
+    </header>
+    <main class="code-list">
+        <table>
+            <tr>
+                <td>日期</td>
+                <td>文件</td>
+                <td>HTML</td>
+            </tr>
+            ${list}
+        </table>
+    </main>
+    <footer class="footer">
+        &copy Cnkrru,power by javascript
+    </footer>
+    <button class="ld" type="button" aria-label="切换亮暗">${lightIcon}${darkIcon}</button>    
+    <script type="module" src="./js/theme.js"></script>
 </body>
 </html>
 `
@@ -47,28 +61,4 @@ export function listItemTem(fileName) {
     <td><a href="./codeHTML/${fileName}.html">${fileName}.html</a></td>
 </tr>
 `
-}
-
-/*
- * fn:代码页模板
- * des:把源码原文塞进 pre>code，并引入代码页样式
- * type:public
- * param:code 源码原文
- * return：完整代码页 HTML 文本
- */
-export function codeTem(code) {
-return `
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="../css/code.css">    
-</head>
-<body>
-<pre><code>${code}</code></pre>
-</body>
-</html>
-`    
 }

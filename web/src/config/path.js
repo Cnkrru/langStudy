@@ -1,7 +1,10 @@
 import path from 'node:path'
 
+// 当前文件所在目录（src/config）
+const configDir = import.meta.dirname
+
 // 源码目录，其余路径都由它推导
-export const srcDir = import.meta.dirname
+export const srcDir = path.join(configDir,'..')
 
 // 产物根目录，所有生成结果都放这里
 export const outDir = path.join(srcDir,'..','dist')
@@ -23,3 +26,9 @@ export const cssSrcDir = path.join(assetsSrcDir,'css')
 
 // 样式产物目录
 export const cssOutDir = path.join(outDir,'css')
+
+// 脚本源文件目录
+export const jsSrcDir = path.join(assetsSrcDir,'js')
+
+// 脚本产物目录
+export const jsOutDir = path.join(outDir,'js')

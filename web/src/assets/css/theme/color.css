@@ -1,0 +1,39 @@
+/* 颜色变量：:root 为默认亮色，.dark 覆盖为暗色 */
+:root {
+    --bg: #fff;
+    --text: #1f1f1f;
+    --text-muted: #5f6368;
+    --border: #e0e0e0;
+    --border-strong: #c4c7c5;
+    --surface-hover: #f4f4f4;
+    --link: #0b57d0;
+    --btn-bg: #f1f4f9;
+    --btn-bg-hover: #e3e9f2;
+    --code-border: #1e1e1e;
+}
+
+.light {
+    --bg: #fff;
+    --text: #1f1f1f;
+    --text-muted: #5f6368;
+    --border: #e0e0e0;
+    --border-strong: #c4c7c5;
+    --surface-hover: #f4f4f4;
+    --link: #0b57d0;
+    --btn-bg: #f1f4f9;
+    --btn-bg-hover: #e3e9f2;
+    --code-border: #1e1e1e;
+}
+
+.dark {
+    --bg: #121212;
+    --text: #e3e3e3;
+    --text-muted: #9aa0a6;
+    --border: #2c2c2c;
+    --border-strong: #3c4043;
+    --surface-hover: #1e1e1e;
+    --link: #a8c7fa;
+    --btn-bg: #1f242c;
+    --btn-bg-hover: #2a3038;
+    --code-border: #3c4043;
+}

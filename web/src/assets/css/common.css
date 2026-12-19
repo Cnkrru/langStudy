@@ -1,0 +1,122 @@
+* {
+    box-sizing: border-box;
+}
+
+/* 三段式骨架：header 固定，内容区撑满，footer 贴底 */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, "Segoe UI", Roboto, "Microsoft YaHei", sans-serif;
+    line-height: 1.6;
+}
+
+.header {
+    padding: 1rem 2rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 2rem;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+a {
+    color: var(--link);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* 亮暗切换：右下角圆形按钮，亮色显示月牙，暗色显示太阳 */
+.ld {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--btn-bg);
+    color: var(--text);
+    line-height: 1;
+    cursor: pointer;
+}
+
+.ld-icon {
+    width: 20px;
+    height: 20px;
+}
+
+.ld-light {
+    display: none;
+}
+
+.ld-dark {
+    display: block;
+}
+
+.dark .ld-light {
+    display: block;
+}
+
+.dark .ld-dark {
+    display: none;
+}
+
+.ld:hover {
+    background: var(--btn-bg-hover);
+}
+
+.ld:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 2px;
+}
+
+/* 大屏两侧留白加宽，避免内容贴边 */
+@media (min-width: 1200px) {
+    .header,
+    .footer {
+        padding-left: 4rem;
+        padding-right: 4rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .header,
+    .footer {
+        padding: 0.75rem 1rem;
+    }
+
+    .header {
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .header,
+    .footer {
+        padding: 0.75rem;
+    }
+
+    .ld {
+        right: 0.75rem;
+        bottom: 0.75rem;
+    }
+}

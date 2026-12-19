@@ -1,26 +1,66 @@
-body {
-    margin: 2rem;
-    background: #fff;
+/* 内容区撑满剩余高度，窄屏时表格在此层横向滚动 */
+main {
+    flex: 1;
+    padding: 1.5rem 2rem;
+    overflow-x: auto;
 }
 
 table {
     border-collapse: collapse;
-    font-family: system-ui, sans-serif;
+    width: 100%;
     font-size: 14px;
 }
 
-td {
-    border: 1px solid #d0d7de;
-    padding: 0.5rem 0.75rem;
+td, th {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border);
     text-align: left;
 }
 
-/* 首行为表头，indexTem 里写的是 td，按位置选中 */
-tr:first-child td {
-    background: #f6f8fa;
-    font-weight: 600;
+/* 首行为表头：模板里写的是 td，用通配符兼容以后换成 th */
+tr:first-child > * {
+    border-bottom: 1px solid var(--border-strong);
+    color: var(--text-muted);
+    font-weight: 500;
+    white-space: nowrap;
 }
 
-tr:nth-child(even) td {
-    background: #fafbfc;
+tr:not(:first-child):hover > * {
+    background: var(--surface-hover);
+}
+
+@media (min-width: 1200px) {
+    main {
+        padding-left: 4rem;
+        padding-right: 4rem;
+    }
+}
+
+@media (max-width: 768px) {
+    main {
+        padding: 1rem;
+    }
+
+    table {
+        font-size: 13px;
+    }
+
+    td, th {
+        padding: 0.625rem 0.75rem;
+    }
+}
+
+@media (max-width: 480px) {
+    main {
+        padding: 0.75rem;
+    }
+
+    table {
+        font-size: 12.5px;
+    }
+
+    td, th {
+        padding: 0.5rem 0.625rem;
+        white-space: nowrap;
+    }
 }

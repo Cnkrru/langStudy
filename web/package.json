@@ -16,6 +16,12 @@
   "main": "src/index.js",
   "scripts": {
     "start": "node src/index.js",
+    "build": "node src/index.js",
+    "dev": "node src/index.js && serve dist -l 3000",
     "test": "node test/test.js"
+  },
+  "dependencies": {
+    "serve": "^14.2.8",
+    "shiki": "^4.6.1"
   }
 }
