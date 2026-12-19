@@ -1,0 +1,57 @@
+# ==================== 依赖 ====================
+node_modules/
+.pnpm-store/
+
+# ==================== 构建产物 ====================
+# CMake 预设输出目录（C、Cpp 均使用 out/build、out/install）
+out/
+build/
+dist/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+CMakeUserPresets.json
+compile_commands.json
+
+# MSVC / 目标文件与可执行文件
+*.obj
+*.o
+*.exe
+*.pdb
+*.ilk
+*.vcxproj
+*.vcxproj.filters
+*.slnx
+
+# ==================== 编辑器 ====================
+# 只保留团队共用的配置，其余本地状态一律忽略
+**/.vscode/*
+!**/.vscode/settings.json
+!**/.vscode/c_cpp_properties.json
+!**/.vscode/launch.json
+!**/.vscode/tasks.json
+!**/.vscode/extensions.json
+.vs/
+.idea/
+*.suo
+*.user
+
+# ==================== 操作系统 ====================
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ==================== 环境与日志 ====================
+.env
+.env.*
+*.log
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ==================== 临时文件 ====================
+*.tmp
+*.bak
+*.swp
+
+.format/

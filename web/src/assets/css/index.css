@@ -1,0 +1,26 @@
+body {
+    margin: 2rem;
+    background: #fff;
+}
+
+table {
+    border-collapse: collapse;
+    font-family: system-ui, sans-serif;
+    font-size: 14px;
+}
+
+td {
+    border: 1px solid #d0d7de;
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+}
+
+/* 首行为表头，indexTem 里写的是 td，按位置选中 */
+tr:first-child td {
+    background: #f6f8fa;
+    font-weight: 600;
+}
+
+tr:nth-child(even) td {
+    background: #fafbfc;
+}
