@@ -4,7 +4,6 @@
 // des: 任务记录脚本，交互输入日期与任务，生成 Markdown 任务表
 // ============================== //
 
-/* ====================《web/scripts/newTask.js》==================== */
 import path from "node:path";
 import fs from 'node:fs'
 import { fileURLToPath } from "node:url";

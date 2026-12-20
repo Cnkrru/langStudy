@@ -21,7 +21,7 @@ return `
     <link rel="stylesheet" href="../css/common.css">
     <link rel="stylesheet" href="../css/theme/color.css">
 </head>
-<body>
+<body class="dark">
     <header class="header">
         任务页
     </header>

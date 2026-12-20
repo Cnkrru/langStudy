@@ -59,6 +59,22 @@ code {
     color: var(--shiki-dark) !important;
 }
 
+/* 行号：code 上重置计数器，每个 .line 自增一次，再由伪元素输出序号 */
+pre.shiki code {
+    counter-reset: line;
+}
+
+pre.shiki .line::before {
+    counter-increment: line;
+    content: counter(line);
+    display: inline-block;
+    width: 2.5ch;
+    margin-right: 1rem;
+    text-align: right;
+    color: #868e96;
+    user-select: none;
+}
+
 @media (min-width: 1200px) {
     .back-index {
         margin-left: 4rem;

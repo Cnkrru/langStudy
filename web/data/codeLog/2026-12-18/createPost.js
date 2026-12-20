@@ -1,7 +1,7 @@
 // ============================== //
 // writeTime: 2026-12-18
 // type: javascript
-// des: 在18号脚本基础上增加order参数校验，防止覆盖已有文章，通过标准库的util库给终端输出日志上色
+// des: 文章模板生成脚本，新增 order 查重防止覆盖已有文章，终端日志改用 util 上色
 // ============================== //
 
 import fs from "node:fs";
@@ -9,9 +9,11 @@ import path from "node:path";
 import { createInterface } from "node:readline/promises";
 import { styleText } from "node:util";
 
+// 脚本目录与文章目录，路径统一按脚本自身位置推导
 const scriptDir = import.meta.dirname;
 const postDir = path.join(scriptDir, "..", "posts");
 
+// 终端日志前缀，按级别上色
 const error = styleText("red", "[ERROR]");
 const info = styleText("blue", "[INFO]");
 const warn = styleText("yellow", "[WARN]");
@@ -99,10 +101,12 @@ async function askMatter() {
   let description = "";
   let keywords = "";
   const rl = createInterface({ input: process.stdin, output: process.stdout });
+  console.log("//====================//");
+  console.log("//===文章元数据模板===//");
+  console.log("//====================//");
   for (let flag = 0; flag < 7; flag++) {
     if (flag === 0) {
       order = await rl.question("order: ");
-
       let checkOrderRes = checkOrder(order);
       if (!checkOrderRes) {
         return;
