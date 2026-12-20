@@ -1,6 +1,6 @@
 import { createHighlighter } from "shiki"
 
 export const highlighter = await createHighlighter({
-    themes: ["dark-plus"],
+    themes: ['light-plus','dark-plus'],
     langs: ["javascript"],
 })

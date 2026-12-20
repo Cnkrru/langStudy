@@ -50,6 +50,15 @@ code {
     tab-size: 4;
 }
 
+/* shiki 双主题：暗色下用 --shiki-dark 变量覆盖内联的亮色 */
+.dark .shiki {
+    background-color: var(--shiki-dark-bg) !important;
+}
+
+.dark .shiki span {
+    color: var(--shiki-dark) !important;
+}
+
 @media (min-width: 1200px) {
     .back-index {
         margin-left: 4rem;

@@ -18,9 +18,11 @@
     "start": "node src/index.js",
     "build": "node src/index.js",
     "dev": "node src/index.js && serve dist -l 3000",
-    "test": "node test/test.js"
+    "test": "node test/test.js",
+    "task": "node scripts/newTask.js"
   },
   "dependencies": {
+    "markdown-it": "^15.1.1",
     "serve": "^14.2.8",
     "shiki": "^4.6.1"
   }

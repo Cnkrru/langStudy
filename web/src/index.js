@@ -1,12 +1,17 @@
 import fs from "node:fs"
 import path from 'node:path'
-import { indexTem, listItemTem } from './template/index.js'
+import { indexTem, codeListItemTem, taskListItemTem } from './template/index.js'
 import { codeTem } from './template/code.js'
-import { codeHTMLDir, codeLogDir, cssOutDir, cssSrcDir, indexHTML, jsOutDir, jsSrcDir, outDir } from "./config/path.js"
+import { taskTem } from './template/task.js'
+import { codeHTMLDir, codeLogDir, cssOutDir, cssSrcDir, indexHTML, jsOutDir, jsSrcDir, outDir, taskHTMLDir, taskLogDir } from "./config/path.js"
 import { highlighter } from "./config/highlight.js"
+import { mdToHtml } from "./config/md.js"
 
 // 代码文件清单，codeHTMLCreate 回填，indexHTMLCreate 复用
 let codeLogList = []
+
+// 任务文件清单，taskHTMLCreate 回填，indexHTMLCreate 复用
+let taskLogList = []
 
 /*
  * fn:拷贝样式
@@ -43,10 +48,29 @@ function codeHTMLCreate() {
     for(let i = 0;i<codeLogList.length;i++) {
         let codeFilePath = path.join(codeLogDir,codeLogList[i])
         let code = fs.readFileSync(codeFilePath,'utf8')
-        let codeHighlight = highlighter.codeToHtml(code, { lang: "javascript", theme: "dark-plus" })
+        let codeHighlight = highlighter.codeToHtml(code, { lang: "javascript", themes: { light: "light-plus", dark: "dark-plus" } })
         let codeHTML = codeTem(codeHighlight)
         let codeOutPath = path.join(codeHTMLDir,`${codeLogList[i]}.html`)
         fs.writeFileSync(codeOutPath,codeHTML) 
+    }
+}
+
+/*
+ * fn:生成任务页
+ * des:遍历 tasks 目录，用 markdown-it 把任务表格转成 HTML 后写入 dist/taskHTML，同时回填文件清单
+ * type:private
+ * return：无
+ */
+function taskHTMLCreate() {
+    fs.mkdirSync(taskHTMLDir, { recursive: true })
+    taskLogList = fs.readdirSync(taskLogDir)
+    for(let i = 0;i<taskLogList.length;i++) {
+        let fileName = taskLogList[i]
+        let date = path.parse(fileName).name
+        let taskMD = fs.readFileSync(path.join(taskLogDir,fileName),'utf8')
+        let taskHTML = taskTem(date,mdToHtml(taskMD))
+        let taskOutPath = path.join(taskHTMLDir,`${date}.html`)
+        fs.writeFileSync(taskOutPath,taskHTML)
     }
 }
 
@@ -59,12 +83,17 @@ function codeHTMLCreate() {
  */
 function indexHTMLCreate() {
     fs.mkdirSync(outDir, { recursive: true })
-    let list = ''
+    let codeList = ''
     for(let i = 0 ; i < codeLogList.length ; i++) {
-        let listItem = listItemTem(codeLogList[i])
-        list = list.concat(listItem)
+        let listItem = codeListItemTem(codeLogList[i])
+        codeList = codeList.concat(listItem)
     }
-    fs.writeFileSync(indexHTML,indexTem(list))
+    let taskList = ''
+    for(let i = 0 ; i < taskLogList.length ; i++) {
+        let listItem = taskListItemTem(taskLogList[i])
+        taskList = taskList.concat(listItem)
+    }
+    fs.writeFileSync(indexHTML,indexTem(codeList,taskList))
 }
 
 /*
@@ -75,6 +104,7 @@ function indexHTMLCreate() {
  */
 function main() {
     codeHTMLCreate()
+    taskHTMLCreate()
     indexHTMLCreate()
     cssCopy()
     jsCopy()

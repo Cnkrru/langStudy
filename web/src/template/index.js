@@ -9,7 +9,7 @@ import { darkIcon } from "./icon/dark.js"
  * param:list 已拼接好的表格行 HTML
  * return：完整首页 HTML 文本
  */
-export function indexTem(list) {
+export function indexTem(codeList,taskList) {
 return `
 <!DOCTYPE html>
 <html lang="en">
@@ -26,20 +26,36 @@ return `
         首页
     </header>
     <main class="code-list">
-        <table>
-            <tr>
-                <td>日期</td>
-                <td>文件</td>
-                <td>HTML</td>
-            </tr>
-            ${list}
-        </table>
+        <div class="view-tabs" role="tablist" aria-label="表格视图">
+            <button class="view-tab is-active" type="button" role="tab" aria-selected="true" data-view="code">代码</button>
+            <button class="view-tab" type="button" role="tab" aria-selected="false" data-view="task">任务</button>
+        </div>
+        <div class="view-panel" data-panel="code">
+            <table>
+                <tr>
+                    <td>日期</td>
+                    <td>code</td>
+                    <td>codeHTML</td>
+                </tr>
+                ${codeList}
+            </table>
+        </div>
+        <div class="view-panel" data-panel="task" hidden>
+            <table>
+                <tr>
+                    <td>日期</td>
+                    <td>task</td>
+                </tr>
+                ${taskList}
+            </table>
+        </div>
     </main>
     <footer class="footer">
         &copy Cnkrru,power by javascript
     </footer>
     <button class="ld" type="button" aria-label="切换亮暗">${lightIcon}${darkIcon}</button>    
     <script type="module" src="./js/theme.js"></script>
+    <script type="module" src="./js/tab.js"></script>
 </body>
 </html>
 `
@@ -52,13 +68,30 @@ return `
  * param:fileName 代码文件名（含扩展名）
  * return：一行 tr 的 HTML 文本
  */
-export function listItemTem(fileName) {
+export function codeListItemTem(fileName) {
     let date = path.parse(fileName).name
 
     return `<tr>
     <td>${date}</td>
     <td>${fileName}</td>
     <td><a href="./codeHTML/${fileName}.html">${fileName}.html</a></td>
+</tr>
+`
+}
+
+/*
+ * fn:任务表格行
+ * des:按文件名拆出日期部分，拼成一行两列，第二列为对应的任务页链接
+ * type:public
+ * param:fileName 任务文件名（含扩展名）
+ * return：一行 tr 的 HTML 文本
+ */
+export function taskListItemTem(fileName) {
+    let date = path.parse(fileName).name
+
+    return `<tr>
+    <td>${date}</td>
+    <td><a href="./taskHTML/${date}.html">${date}.html</a></td>
 </tr>
 `
 }
